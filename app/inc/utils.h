@@ -5,6 +5,6 @@
 
 void app_error(const char *file, uint32_t line, const char *reason);
 
-#define APP_ERROR(reason) app_error(__FILE__, __LINE__. (reason))
+#define APP_ERROR(reason) app_error(__FILE__, __LINE__, (reason))
 
 #endif /* UTILS_H_ */

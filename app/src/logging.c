@@ -2,6 +2,7 @@
 #include "stm32f411xe.h"
 #include "stm32f4xx.h"
 #include "stm32f4xx_ll_dma.h"
+#include "stm32f4xx_ll_usart.h"
 #include "usart.h"
 #include <stdint.h>
 #include <stdio.h>
@@ -31,6 +32,16 @@ uint32_t get_log_buffer_length(){
 ErrorStatus log_message(LOGLEVEL log_lvl, char *msg){
 
     static const char *const log_texts[] = {"INFO", "WARNING", "CRITICAL"};
+
+    if(log_lvl == CRITICAL){
+        while(msg){
+            while (!LL_USART_IsActiveFlag_TXE(USART1));
+            LL_USART_TransmitData8(USART1, *msg);
+            msg++;
+        }
+        
+        return SUCCESS;
+    }
     char log_msg[LOG_BUF_SIZE + 1];
 
     int len = snprintf(log_msg, sizeof(log_msg), "%s: %s\r\n", log_texts[log_lvl], msg);
