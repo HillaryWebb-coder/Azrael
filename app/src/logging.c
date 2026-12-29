@@ -32,18 +32,20 @@ uint32_t get_log_buffer_length(){
 }
 
 // Queues a whole message, or drops it and returns ERROR if it does not fit.
-// Not reentrant: call from the main loop only, not from interrupts.
 ErrorStatus log_message(LOGLEVEL log_lvl, char *msg){
 
-    static const char *const log_texts[] = {"INFO", "WARNING", "CRITICAL"};
+    static const char *const log_texts[] = {"INFO", "WARNING"};
 
     if(log_lvl == CRITICAL){
-        while(msg){
-            while (!LL_USART_IsActiveFlag_TXE(USART1));
-            LL_USART_TransmitData8(USART1, *msg);
-            msg++;
-        }
+        LL_USART_DisableDMAReq_TX(USART1);
         
+        while(*msg){
+            while (!LL_USART_IsActiveFlag_TXE(USART1));
+            LL_USART_TransmitData8(USART1, (uint8_t)*msg++);    
+        }
+
+        while(!LL_USART_IsActiveFlag_TC(USART1));
+        LL_USART_EnableDMAReq_TX(USART1);
         return SUCCESS;
     }
     char log_msg[LOG_BUF_SIZE + 1];

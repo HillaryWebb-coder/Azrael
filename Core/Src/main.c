@@ -201,6 +201,8 @@ void Error_Handler(void)
   /* USER CODE BEGIN Error_Handler_Debug */
   /* User can add his own implementation to report the HAL error return state */
   __disable_irq();
+
+  // Only to be called for critical errors that will require reset
   
   char msg[128];
   snprintf(msg, sizeof(msg), "critical error has occured at %s :- %d", __FILE__, __LINE__);
