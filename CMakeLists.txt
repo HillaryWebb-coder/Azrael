@@ -65,9 +65,19 @@ target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE
 # Remove wrong libob.a library dependency when using cpp files
 list(REMOVE_ITEM CMAKE_C_IMPLICIT_LINK_LIBRARIES ob)
 
+# FreeRTOS
+add_library(freertos_config INTERFACE)
+target_include_directories(freertos_config SYSTEM INTERFACE app/inc)
+target_link_libraries(freertos_config INTERFACE stm32cubemx)
+
+set(FREERTOS_PORT GCC_ARM_CM4F CACHE STRING "" FORCE)
+set(FREERTOS_HEAP 4 CACHE STRING "" FORCE)
+add_subdirectory(Drivers/FreeRTOS-Kernel)
+
 # Add linked libraries
 target_link_libraries(${CMAKE_PROJECT_NAME}
     stm32cubemx
 
     # Add user defined libraries
+    freertos_kernel
 )
