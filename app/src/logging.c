@@ -1,12 +1,15 @@
-#include "logging.h"
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
 #include "stm32f411xe.h"
 #include "stm32f4xx.h"
 #include "stm32f4xx_ll_dma.h"
 #include "stm32f4xx_ll_usart.h"
-#include "usart.h"
-#include <stdint.h>
-#include <stdio.h>
-#include <string.h>
+
+#include "logging.h"
+
+SemaphoreHandle_t logMutex;
 
 static struct LoggerStruct logger;
 
@@ -15,6 +18,7 @@ void initialise_logging(){
     logger.write = 0;
     logger.dma_len = 0;
     memset(logger.buf, '\0', LOG_BUF_SIZE);
+    logMutex = xSemaphoreCreateMutex();
 
     // MX_DMA_Init() and MX_USART1_UART_Init() must run before this
     LL_DMA_EnableIT_TC(DMA2, LL_DMA_STREAM_7);
