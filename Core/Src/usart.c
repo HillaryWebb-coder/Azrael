@@ -19,8 +19,6 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "usart.h"
-#include "stm32f411xe.h"
-#include "stm32f4xx_ll_dma.h"
 
 /* USER CODE BEGIN 0 */
 
@@ -77,7 +75,7 @@ void MX_USART1_UART_Init(void)
   LL_DMA_DisableFifoMode(DMA2, LL_DMA_STREAM_7);
 
   /* USART1 interrupt Init */
-  NVIC_SetPriority(USART1_IRQn, NVIC_EncodePriority(NVIC_GetPriorityGrouping(),0, 0));
+  NVIC_SetPriority(USART1_IRQn, NVIC_EncodePriority(NVIC_GetPriorityGrouping(),1, 0));
   NVIC_EnableIRQ(USART1_IRQn);
 
   /* USER CODE BEGIN USART1_Init 1 */
