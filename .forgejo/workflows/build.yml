@@ -1,0 +1,23 @@
+name: Build firmware
+on: [push]
+jobs:
+  build:
+    runs-on: stm32
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Debug
+        run: cmake --preset Debug && cmake --build --preset Debug
+      - name: Build Release
+        run: cmake --preset Release && cmake --build --preset Release
+      - name: Make .bin files
+        run: |
+          for c in Debug Release; do
+            arm-none-eabi-objcopy -O binary build/$c/Azrael.elf build/$c/Azrael.bin
+          done
+          arm-none-eabi-size build/*/Azrael.elf
+      - uses: https://code.forgejo.org/forgejo/upload-artifact@v4
+        with:
+          name: firmware
+          path: |
+            build/*/Azrael.elf
+            build/*/Azrael.bin
