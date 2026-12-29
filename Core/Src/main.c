@@ -20,10 +20,7 @@
 #include "main.h"
 #include "dma.h"
 #include "i2c.h"
-#include "projdefs.h"
 #include "spi.h"
-#include "stm32f4xx_ll_gpio.h"
-#include "stm32f4xx_ll_utils.h"
 #include "usart.h"
 #include "gpio.h"
 
@@ -125,7 +122,6 @@ int main(void)
   MX_USART1_UART_Init();
   MX_I2C1_Init();
   MX_SPI1_Init();
-
   /* USER CODE BEGIN 2 */
   initialise_logging();
 
