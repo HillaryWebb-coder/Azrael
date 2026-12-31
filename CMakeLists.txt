@@ -49,12 +49,14 @@ file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     ${APP_SOURCES}
+    Drivers/ST7735/ST7735.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
     app/inc/
+    Drivers/ST7735/
 )
 
 # Add project symbols (macros)

@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "ST7735.h"
 #include "dma.h"
 #include "i2c.h"
 #include "spi.h"
@@ -29,6 +30,7 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "logging.h"
+#include <display.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <sys/cdefs.h>
@@ -124,6 +126,7 @@ int main(void)
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
   initialise_logging();
+  initialise_display();
 
   if(xTaskCreate(xBlinkTask, "blinkTask", 128, NULL, 1, NULL) != pdPASS){
     Error_Handler();
