@@ -97,7 +97,7 @@ void Error_Handler(void);
 #endif
 
 /* USER CODE BEGIN Private defines */
-
+#define DISPLAY_SPI SPI1
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus
