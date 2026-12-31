@@ -58,4 +58,6 @@ void ST7735_DC_Write(uint8_t level);
  * left the wire, because the driver changes DC and CS straight afterwards. */
 void ST7735_SPI_Write(const uint8_t *data, size_t len);
 
+void ST7735_BeginFrame();
+
 #endif /* ST7735_H_ */

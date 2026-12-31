@@ -115,8 +115,14 @@ void ST7735_FillScreen(uint16_t color)
 
 void ST7735_Update(void)
 {
-    select_display();
-    set_window(0, 0, ST7735_WIDTH - 1, ST7735_HEIGHT - 1);
+    void ST7735_BeginFrame(void);
     write_data((const uint8_t *)fb, ST7735_PIXELS * sizeof(fb[0]));
     deselect_display();
+}
+
+void ST7735_BeginFrame(void)
+{
+    select_display();
+    set_window(0, 0, ST7735_WIDTH - 1, ST7735_HEIGHT - 1);
+    ST7735_DC_Write(1);
 }

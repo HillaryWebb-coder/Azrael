@@ -7,5 +7,7 @@
 // extern uint16_t framebuffer[ST7735_PIXELS];
 
 void initialise_display();
+void ST7735_DMA_Start(const uint16_t *fb);
+void update_display();
 
 #endif

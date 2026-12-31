@@ -93,7 +93,7 @@ void MX_SPI1_Init(void)
   LL_SPI_Init(SPI1, &SPI_InitStruct);
   LL_SPI_SetStandard(SPI1, LL_SPI_PROTOCOL_MOTOROLA);
   /* USER CODE BEGIN SPI1_Init 2 */
-
+  LL_SPI_Enable(DISPLAY_SPI);
   /* USER CODE END SPI1_Init 2 */
 
 }

@@ -23,6 +23,10 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "logging.h"
+#include "display.h"
+#include "stm32f411xe.h"
+#include "stm32f4xx_ll_dma.h"
+#include "stm32f4xx_ll_spi.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -190,7 +194,12 @@ void USART1_IRQHandler(void)
 void DMA2_Stream2_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA2_Stream2_IRQn 0 */
-
+  if (LL_DMA_IsActiveFlag_TC2(DMA2)) {
+    while(LL_SPI_IsActiveFlag_BSY(DISPLAY_SPI)){}
+    LL_DMA_ClearFlag_TC2(DMA2);
+    LL_DMA_ClearFlag_HT2(DMA2);
+    update_display();
+  }
   /* USER CODE END DMA2_Stream2_IRQn 0 */
   /* USER CODE BEGIN DMA2_Stream2_IRQn 1 */
 
